@@ -137,6 +137,10 @@ footer{background:var(--cesped);color:#DDEBDF;padding:30px 0 calc(30px + env(saf
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;}
 footer a{color:var(--blanco);}
 footer p{margin:0;max-width:60ch;}
+footer .wrap{justify-content:flex-start;}
+.dev{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#DDEBDF;flex:0 0 auto;margin-right:auto;}
+.dev svg{display:block;width:auto;}
+.dev span{font-size:14px;}
 </style>
 </head>
 <body>
@@ -206,8 +210,18 @@ footer p{margin:0;max-width:60ch;}
 
 <footer>
   <div class="wrap">
-    <p>Cromitos es una app independiente, sin relación con ninguna editorial ni competición.</p>
-    <a href="privacidad.html">Política de privacidad</a>
+    <a class="dev" href="https://play.google.com/store/apps/developer?id=dcl4pps" aria-label="dcl4pps, desarrollador de Cromitos">
+      <span>Una app de</span>
+      <svg viewBox="0 0 448 124" height="30" aria-hidden="true" focusable="false">
+        <text x="0" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">dcl</text>
+        <g transform="translate(150 8) rotate(-5 48 54)">
+          <rect width="96" height="112" rx="14" fill="#FFC93C"/>
+          <path d="M58 20 L26 92 M58 20 L58 96 M20 70 L82 70" fill="none" stroke="#10251A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="252" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">pps</text>
+      </svg>
+    </a>
+    <p>Cromitos es una app independiente, sin relación con ninguna editorial ni competición. <a href="privacidad.html">Política de privacidad</a></p>
   </div>
 </footer>
 
@@ -220,6 +234,8 @@ if(!PLAY_PUBLISHED){
     a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
     a.querySelector('small').textContent = 'Muy pronto en';
   });
+  const dev = document.querySelector('.dev');
+  dev.removeAttribute('href');                 // la página de desarrollador aún no existe
 } else {
   document.getElementById('playSoon').textContent = 'Gratis.';
 }
