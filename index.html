@@ -1,66 +1,273 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cromitos — Política de privacidad</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cromitos · Faltas y repes de tus álbumes de cromos</title>
+<meta name="description" content="App gratuita para llevar tus álbumes de cromos: marca los que tienes y obtén al momento tus faltas y tus repes, listas para cambiar. Sin registro y sin conexión.">
+<meta name="theme-color" content="#054920">
+<link rel="icon" href="img/logo.png">
+<meta property="og:title" content="Cromitos · Faltas y repes">
+<meta property="og:description" content="Marca los cromos que tienes y obtén tus faltas y tus repes, listas para cambiar.">
+<meta property="og:image" content="https://dacaplav.github.io/cromitos/img/logo.png">
+<meta property="og:type" content="website">
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:28px 18px 60px;color:#16241b;line-height:1.6;background:#f6f8f5;}
-  h1{color:#054920;font-size:26px;margin-bottom:4px;}
-  h2{color:#054920;font-size:18px;margin-top:28px;}
-  .sub{color:#5b6b60;margin-top:0;}
-  a{color:#0b6b33;}
-  ul{padding-left:22px;}
-  footer{margin-top:40px;font-size:13px;color:#5b6b60;}
+@font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap;}
+
+:root{
+  --cesped:#054920;   /* verde del icono */
+  --hoja:#EEF5EC;     /* página del álbum */
+  --tinta:#10251A;
+  --pegatina:#FFC93C;
+  --repe:#2F6FED;
+  --rojo:#E4473B;
+  --hueco:#B9CDB7;
+  --blanco:#FFFFFF;
+  --suave:#4D6455;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;font-family:"Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--tinta);background:var(--hoja);font-size:17px;line-height:1.55;
+}
+a{color:var(--cesped);}
+:focus-visible{outline:3px solid var(--repe);outline-offset:3px;border-radius:6px;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+
+/* ---------- Cabecera ---------- */
+.bar{display:flex;align-items:center;gap:12px;padding-top:20px;}
+.bar img{width:44px;height:44px;border-radius:12px;}
+.bar b{font-size:21px;font-weight:750;letter-spacing:-0.01em;line-height:1.05;}
+.bar small{display:block;font-size:14px;font-weight:500;color:var(--suave);}
+
+/* ---------- Portada ---------- */
+.hero{display:grid;grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:60px;align-items:center;}
+@media (min-width:880px){ .hero{grid-template-columns:1.02fr 1fr;gap:56px;padding-top:56px;padding-bottom:84px;} }
+h1{
+  font-size:clamp(40px, 8.6vw, 74px);line-height:0.98;font-weight:800;letter-spacing:-0.035em;
+  margin:0 0 20px;color:var(--cesped);max-width:11ch;
+}
+.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:34ch;margin:0 0 28px;color:var(--tinta);}
+.play{
+  display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 16px;border-radius:14px;
+  background:var(--tinta);color:var(--blanco);text-decoration:none;font-weight:600;line-height:1.15;
+}
+.play svg{flex:0 0 auto;}
+.play span small{display:block;font-weight:450;font-size:13px;opacity:0.8;}
+.play span b{font-size:19px;font-weight:700;}
+.play[aria-disabled="true"]{cursor:default;}
+.soon{margin:12px 0 0;font-size:15px;color:var(--suave);}
+
+/* ---------- Página del álbum (demo) ---------- */
+.album{
+  position:relative;background:var(--blanco);border-radius:18px 22px 22px 18px;
+  padding:22px 20px 20px 46px;
+  box-shadow:0 1px 0 rgba(16,37,26,0.06), 0 18px 40px -18px rgba(5,73,32,0.35);
+}
+/* agujeros de la anilla */
+.album::before{
+  content:"";position:absolute;left:16px;top:26px;bottom:26px;width:12px;
+  background:radial-gradient(circle at 6px 6px, var(--hoja) 5px, transparent 5.5px) 0 0/12px 46px repeat-y;
+}
+.album h2{font-size:17px;font-weight:700;margin:0 0 4px;}
+.album .hint{font-size:14px;color:var(--suave);margin:0 0 16px;}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.slot{
+  position:relative;aspect-ratio:3/4;border-radius:8px;border:2px dashed var(--hueco);
+  background:transparent;color:#7E957F;font:inherit;font-weight:700;font-size:clamp(16px,2.6vw,22px);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.slot.have{border:none;color:var(--blanco);background:var(--c);transform:rotate(var(--r));
+  box-shadow:0 2px 0 rgba(0,0,0,0.12), inset 0 0 0 3px rgba(255,255,255,0.35);}
+.slot.have.light{color:var(--tinta);}
+.slot .x2{
+  position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;border-radius:12px;padding:0 6px;
+  background:var(--repe);color:var(--blanco);font-size:13px;font-weight:700;line-height:20px;
+  border:2px solid var(--blanco);display:none;
+}
+.slot.repe .x2{display:block;}
+@media (prefers-reduced-motion:no-preference){
+  .slot.have{animation:pegar .28s cubic-bezier(.2,1.4,.4,1);}
+  @keyframes pegar{from{transform:rotate(var(--r)) scale(1.18);} to{transform:rotate(var(--r)) scale(1);}}
+}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;}
+.tally span{font-size:15px;padding:5px 12px;border-radius:20px;background:var(--hoja);}
+.tally b{font-size:17px;}
+.out{font-size:14.5px;line-height:1.45;background:var(--hoja);border-radius:10px;padding:10px 12px;margin:0;color:var(--tinta);}
+.out + .out{margin-top:8px;}
+.out b{font-weight:700;}
+
+/* ---------- Qué hace ---------- */
+.feat{background:var(--blanco);padding:64px 0;}
+.feat-in{display:grid;grid-template-columns:1fr;gap:44px;align-items:start;}
+@media (min-width:880px){ .feat-in{grid-template-columns:1.25fr 0.75fr;gap:72px;} }
+h2.big{font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-0.03em;font-weight:800;margin:0 0 30px;color:var(--cesped);max-width:16ch;}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:22px;}
+.list li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;}
+.chip{width:38px;height:48px;border-radius:7px;transform:rotate(-4deg);background:var(--c);box-shadow:inset 0 0 0 3px rgba(255,255,255,0.35);}
+.list li:nth-child(even) .chip{transform:rotate(3deg);}
+.list h3{font-size:19px;font-weight:700;margin:2px 0 2px;line-height:1.25;}
+.list p{margin:0;color:var(--suave);max-width:46ch;}
+.phone{
+  justify-self:center;width:min(300px,78vw);border-radius:38px;padding:10px;background:var(--tinta);
+  box-shadow:0 30px 60px -28px rgba(5,73,32,0.55);
+}
+.phone img{display:block;width:100%;height:auto;border-radius:29px;}
+
+/* ---------- Pasos ---------- */
+.steps{padding-top:64px;padding-bottom:70px;}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:16px;counter-reset:paso;}
+@media (min-width:760px){ .steps ol{grid-template-columns:repeat(3,1fr);gap:22px;} }
+.steps li{counter-increment:paso;padding:22px 20px 20px;border-radius:16px;border:2px solid var(--hueco);background:transparent;}
+.steps li::before{
+  content:counter(paso);display:flex;align-items:center;justify-content:center;
+  width:44px;height:56px;border-radius:7px;margin-bottom:14px;
+  background:var(--pegatina);color:var(--tinta);font-weight:800;font-size:26px;transform:rotate(-3deg);
+}
+.steps li:nth-child(2)::before{background:var(--repe);color:var(--blanco);transform:rotate(2deg);}
+.steps li:nth-child(3)::before{background:var(--cesped);color:var(--blanco);transform:rotate(-1deg);}
+.steps h3{font-size:19px;margin:0 0 4px;}
+.steps p{margin:0;color:var(--suave);}
+.cta2{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;}
+
+/* ---------- Pie ---------- */
+footer{background:var(--cesped);color:#DDEBDF;padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px;}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;}
+footer a{color:var(--blanco);}
+footer p{margin:0;max-width:60ch;}
 </style>
 </head>
 <body>
-<h1>Cromitos — Faltas y repes</h1>
-<p class="sub">Política de privacidad · Última actualización: 11 de diciembre de 2026</p>
 
-<p>Cromitos es una app para llevar el control de colecciones de cromos y cartas: cuáles tienes, cuáles te faltan y cuáles tienes repetidos. Esta página explica qué datos se tratan cuando usas la app.</p>
+<header class="wrap bar">
+  <img src="img/logo.png" alt="" width="44" height="44">
+  <div><b>Cromitos</b><small>Faltas y repes</small></div>
+</header>
 
-<h2>1. Datos que guarda la app</h2>
-<ul>
-  <li>Los cromos que marcas, tus repetidos y tus ajustes se guardan <strong>solo en tu dispositivo</strong>.</li>
-  <li>La app no tiene cuentas de usuario, no pide registro y no envía tus colecciones a ningún servidor del desarrollador.</li>
-  <li>Si usas «Exportar copia» o descargas listas, el archivo se crea en tu dispositivo y tú decides dónde guardarlo o con quién compartirlo.</li>
-  <li><strong>Copia de seguridad de Android:</strong> la app guarda también una copia de tus colecciones en su carpeta interna. Si tienes activada la copia de seguridad de Google en tu móvil, Android la incluye en la copia de tu cuenta de Google y la restaura si reinstalas la app o estrenas móvil con esa cuenta. Esta copia la gestionan Android y Google en tu cuenta; el desarrollador no recibe ni puede ver esos datos. Puedes desactivarla en los ajustes de copia de seguridad de tu móvil.</li>
-  <li>Si desinstalas la app o borras sus datos, la información se elimina del dispositivo, salvo la copia de seguridad de tu cuenta de Google descrita arriba, que se rige por la configuración de esa cuenta.</li>
-  <li><strong>Aviso de actualizaciones:</strong> al abrir la app, esta consulta a Google Play si hay una versión más reciente para mostrarte un aviso. La consulta la hace Google Play en tu dispositivo; el desarrollador no recibe datos de ella.</li>
-</ul>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Tu álbum de cromos, al día.</h1>
+      <p class="lead">Marca los cromos que tienes y Cromitos te dice cuáles te faltan y cuáles están repes, con la lista preparada para cambiar.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
+        <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
+        <span><small>Descárgala en</small><b>Google Play</b></span>
+      </a>
+      <p class="soon" id="playSoon">Gratis. Muy pronto disponible.</p>
+    </div>
 
-<h2>2. Publicidad (Google AdMob)</h2>
-<p>La app muestra anuncios mediante <strong>Google AdMob</strong>. Para mostrarlos, medirlos y evitar el fraude, Google puede recoger y tratar datos como:</p>
-<ul>
-  <li>el identificador de publicidad del dispositivo;</li>
-  <li>información técnica del dispositivo y de la app (modelo, sistema operativo, idioma);</li>
-  <li>la dirección IP y una ubicación aproximada derivada de ella;</li>
-  <li>datos de interacción con los anuncios.</li>
-</ul>
-<p>Estos datos los trata Google conforme a su propia política. Más información:
-<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad de Google</a> y
-<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Cómo usa Google los datos cuando utilizas sitios o apps de sus partners</a>.</p>
+    <div class="album" aria-labelledby="demoTitle">
+      <h2 id="demoTitle">Pruébalo aquí</h2>
+      <p class="hint">Toca un hueco para pegar el cromo. Tócalo otra vez si está repe.</p>
+      <div class="grid" id="grid"></div>
+      <div class="tally" aria-live="polite">
+        <span>Tienes <b id="nHave">0</b></span>
+        <span>Te faltan <b id="nMiss">0</b></span>
+        <span>Repes <b id="nRep">0</b></span>
+      </div>
+      <p class="out"><b>Me faltan:</b> <span id="outMiss"></span></p>
+      <p class="out"><b>Repes:</b> <span id="outRep"></span></p>
+    </div>
+  </section>
 
-<h2>3. Consentimiento (Espacio Económico Europeo y Reino Unido)</h2>
-<p>Si estás en el EEE o en el Reino Unido, al abrir la app se te mostrará un formulario de consentimiento de Google para que elijas si aceptas anuncios personalizados. Puedes cambiar tu elección en cualquier momento desde <strong>Ajustes → Privacidad de anuncios</strong>. Si no das tu consentimiento, pueden mostrarse anuncios no personalizados o limitados.</p>
-<p>También puedes restablecer o desactivar el identificador de publicidad desde los ajustes de Android (Google → Anuncios).</p>
+  <section class="feat">
+    <div class="wrap feat-in">
+      <div>
+        <h2 class="big">Hecha para coleccionistas de cromos</h2>
+        <ul class="list">
+          <li><span class="chip" style="--c:#FFC93C"></span><div><h3>Faltas y repes al momento</h3><p>Cada cromo que marcas actualiza tus totales, tu porcentaje y tus listas.</p></div></li>
+          <li><span class="chip" style="--c:#2F6FED"></span><div><h3>Listas para cambiar</h3><p>Copia tus faltas y tus repes, o compártelas por WhatsApp en un toque.</p></div></li>
+          <li><span class="chip" style="--c:#E4473B"></span><div><h3>Respeta cómo es cada álbum</h3><p>Parejas A y B, cromos Bis, ediciones y especiales, con la opción de contarlos o no.</p></div></li>
+          <li><span class="chip" style="--c:#054920"></span><div><h3>Sin registro y sin conexión</h3><p>Tus colecciones se guardan en tu móvil. No hay cuentas ni contraseñas.</p></div></li>
+          <li><span class="chip" style="--c:#7BD88F"></span><div><h3>Varias colecciones a la vez</h3><p>Lleva todas las que estés completando. Se añaden colecciones nuevas cada temporada.</p></div></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="img/app.webp" alt="Pantalla de Cromitos con el progreso de una colección y la lista de cromos marcados" width="720" height="1520" loading="lazy"></div>
+    </div>
+  </section>
 
-<h2>4. Vídeo «Quitar anuncios 24 h»</h2>
-<p>Si eliges ver un vídeo con recompensa, la app solo guarda en tu dispositivo la hora hasta la que no se mostrarán anuncios. El vídeo lo sirve Google AdMob en las mismas condiciones del apartado 2.</p>
+  <section class="wrap steps">
+    <h2 class="big">Cambiar cromos en tres pasos</h2>
+    <ol>
+      <li><h3>Marca lo que tienes</h3><p>Abre tu colección y toca cada cromo que ya está en tu álbum. Si lo tienes repetido, suma una repe.</p></li>
+      <li><h3>Genera tus listas</h3><p>Con un botón obtienes tus faltas y tus repes, numeradas y por orden.</p></li>
+      <li><h3>Compártelas</h3><p>Mándalas a quien vayas a cambiar y quedad con los números claros.</p></li>
+    </ol>
+    <div class="cta2">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
+        <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
+        <span><small>Descárgala en</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </section>
+</main>
 
-<h2>5. Menores</h2>
-<p>La app no está dirigida a menores de 13 años y no recoge de forma consciente datos personales de menores.</p>
+<footer>
+  <div class="wrap">
+    <p>Cromitos es una app independiente, sin relación con ninguna editorial ni competición.</p>
+    <a href="privacidad.html">Política de privacidad</a>
+  </div>
+</footer>
 
-<h2>6. Derechos</h2>
-<p>Como el desarrollador no recibe ni almacena tus datos personales, no puede consultarlos, modificarlos ni borrarlos: están solo en tu dispositivo. Para los datos que trata Google en relación con la publicidad, puedes ejercer tus derechos ante Google a través de los enlaces anteriores.</p>
+<script>
+/* Cambiar a true cuando la app esté publicada en Google Play */
+const PLAY_PUBLISHED = false;
 
-<h2>7. Marcas</h2>
-<p>Cromitos es una app independiente, hecha por un aficionado, sin relación con Panini, LaLiga, la FIFA ni ningún club o editorial. Los nombres de colecciones, equipos y jugadores se usan solo para identificar los cromos.</p>
+if(!PLAY_PUBLISHED){
+  document.querySelectorAll('.play').forEach(a => {
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+    a.querySelector('small').textContent = 'Muy pronto en';
+  });
+} else {
+  document.getElementById('playSoon').textContent = 'Gratis.';
+}
 
-<h2>8. Cambios y contacto</h2>
-<p>Esta política puede actualizarse; la fecha de la última versión figura arriba. Para cualquier consulta, puedes escribir al correo de contacto del desarrollador que aparece en la ficha de la app en Google Play.</p>
-
-<footer>© 2026 Cromitos</footer>
+/* Demo: una página de álbum con 20 huecos.
+   Hueco vacío → cromo pegado → repe (×2, ×3) → vuelta a vacío. */
+const COLORS = [['#054920',0],['#FFC93C',1],['#2F6FED',0],['#E4473B',0],['#7BD88F',1]];
+const START = { 1:1, 2:1, 4:1, 5:2, 6:1, 8:1, 9:1, 11:1, 12:3, 14:1, 15:1, 17:1, 18:2, 20:1 };
+const state = {};
+const grid = document.getElementById('grid');
+for(let n = 1; n <= 20; n++){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'slot'; b.dataset.n = n;
+  const [c, light] = COLORS[(n * 3 + Math.floor((n - 1) / 5) * 2) % COLORS.length];
+  b.style.setProperty('--c', c);
+  b.style.setProperty('--r', (((n * 37) % 7) - 3) + 'deg');
+  if(light) b.classList.add('light');
+  b.innerHTML = n + '<span class="x2"></span>';
+  grid.appendChild(b);
+  state[n] = START[n] || 0;
+}
+function paint(){
+  const miss = [], rep = [];
+  let have = 0;
+  grid.querySelectorAll('.slot').forEach(b => {
+    const n = +b.dataset.n, v = state[n];
+    b.classList.toggle('have', v > 0);
+    b.classList.toggle('repe', v > 1);
+    b.querySelector('.x2').textContent = '×' + v;
+    b.setAttribute('aria-label', 'Cromo ' + n + (v === 0 ? ': me falta' : v === 1 ? ': lo tengo' : ': repe, tengo ' + v));
+    if(v === 0) miss.push(n); else have++;
+    if(v > 1) rep.push(n);
+  });
+  document.getElementById('nHave').textContent = have;
+  document.getElementById('nMiss').textContent = miss.length;
+  document.getElementById('nRep').textContent = rep.length;
+  document.getElementById('outMiss').textContent = miss.length ? miss.join(', ') : '¡ninguno, página completa!';
+  document.getElementById('outRep').textContent = rep.length ? rep.join(', ') : 'ninguna';
+}
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.slot');
+  if(!b) return;
+  const n = +b.dataset.n;
+  state[n] = state[n] >= 3 ? 0 : state[n] + 1;
+  b.classList.remove('have'); void b.offsetWidth;   // repite la animación de "pegar"
+  paint();
+});
+paint();
+</script>
 </body>
 </html>
