@@ -241,7 +241,7 @@ footer .wrap{justify-content:flex-start;}
 
 <footer>
   <div class="wrap">
-    <a class="dev" href="https://play.google.com/store/apps/developer?id=dcl4pps" aria-label="dcl4pps, desarrollador de Cromitos">
+    <a class="dev" href="https://dcl4pps.github.io/" aria-label="dcl4pps, desarrollador de Cromitos">
       <span>Una app de</span>
       <svg viewBox="0 0 448 124" height="30" aria-hidden="true" focusable="false">
         <text x="0" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">dcl</text>
@@ -265,8 +265,6 @@ if(!PLAY_PUBLISHED){
     a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
     a.querySelector('small').textContent = 'Muy pronto en';
   });
-  const dev = document.querySelector('.dev');
-  dev.removeAttribute('href');                 // la página de desarrollador aún no existe
 } else {
   document.getElementById('playSoon').textContent = 'Gratis.';
 }
