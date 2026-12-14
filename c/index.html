@@ -35,6 +35,8 @@ h1{font-size:clamp(34px,9vw,52px);line-height:1;font-weight:800;letter-spacing:-
 .play span small{display:block;font-weight:450;font-size:13px;opacity:0.8;}
 .play span b{font-size:19px;}
 .play[aria-disabled="true"]{cursor:default;}
+.open-wrap{margin:4px 0 14px;}
+.alt{font-size:15px!important;margin-bottom:6px!important;}
 .ok{display:none;margin-left:10px;color:var(--cesped);font-weight:700;}
 .foot{margin-top:34px;font-size:14px;color:var(--suave);}
 </style>
@@ -48,6 +50,8 @@ h1{font-size:clamp(34px,9vw,52px);line-height:1;font-weight:800;letter-spacing:-
 
   <div class="card">
     <h2>Si ya tienes Cromitos</h2>
+    <p class="open-wrap" id="openWrap" hidden><a class="btn copy" id="open" href="#">Abrir en Cromitos</a></p>
+    <p class="alt" id="altTxt" hidden>¿No se abre? Hazlo a mano:</p>
     <ol>
       <li>Copia este enlace.</li>
       <li>En Cromitos, abre <b>📋 Listas → Cruzar con otra persona</b>.</li>
@@ -105,6 +109,14 @@ async function readHeader(code){
     document.getElementById('lead').innerHTML = 'Colección <b>' + esc(col) + '</b>. Ábrelo con Cromitos y verás al momento qué os podéis dar el uno al otro.';
     document.title = who.replace(/&[^;]+;/g, '') + ' quiere cambiar cromos · Cromitos';
   }catch(e){}
+})();
+/* Android: abre la app directamente (intent://), aunque el móvil no haya verificado el enlace */
+(() => {
+  const code = location.hash.slice(1);
+  if(!/android/i.test(navigator.userAgent) || !/^[a-z0-9_-]+\.[zr][A-Za-z0-9_-]+$/i.test(code)) return;
+  document.getElementById('open').href = 'intent://cromitos.app/c/#' + code + '#Intent;scheme=https;package=com.danilocl.cromitos;end';
+  document.getElementById('openWrap').hidden = false;
+  document.getElementById('altTxt').hidden = false;
 })();
 document.getElementById('copy').addEventListener('click', async () => {
   const url = location.href;
